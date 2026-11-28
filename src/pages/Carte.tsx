@@ -1,6 +1,6 @@
 import {Marker, Polygon, Popup, useMap, useMapEvents} from "react-leaflet";
 import CarteComp from "../components/Carte"
-import {mockCentres, mockZones} from "../JeuEssai.ts";
+import {mockCentres, mockIncidents, mockZones} from "../JeuEssai.ts";
 import {useState} from "react";
 import {LatLng} from "leaflet";
 import {Link} from "react-router";
@@ -54,7 +54,13 @@ export default function Carte() {
                                 <Link to={"/centre/" + c.id}>Voir le centre</Link> </Popup></Marker>)}
                             {afficherZones && mockZones.map(z =>
                                 <Polygon key={z.id} color="red" positions={z.perimetre}>
-                                    <Popup>{z.nom}</Popup>
+                                    <Popup>
+                                        {z.nom} <br/>
+                                        {/* Lien vers l'incident de cette zone, s'il y en a un */}
+                                        {mockIncidents.filter(i => i.zone.id === z.id).map(i =>
+                                            <Link key={i.id} to={"/incident/" + i.id}>Voir l'incident</Link>
+                                        )}
+                                    </Popup>
                                 </Polygon>)}
                             {useLocation && <LocationMarker/>}
                         </CarteComp>
