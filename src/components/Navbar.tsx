@@ -1,9 +1,13 @@
 import Container from "react-bootstrap/Container";
 import {Navbar, Nav} from "react-bootstrap";
 import {Link} from "react-router";
+import {useContext} from "react";
+import {UserContext} from "../utils.ts";
 import logoBlanc from "../assets/refuge-logo-blanc.svg";
 
 export default function NavBar() {
+    const user = useContext(UserContext)?.user;
+
     return (
         <Navbar className="container-navbar" style={{backgroundColor: "var(--nuit)"}} data-bs-theme="dark" expand="lg">
             <Container>
@@ -22,7 +26,10 @@ export default function NavBar() {
                         <Nav.Link as={Link} to="/trouver-centre">Trouver un hébergement</Nav.Link>
                         <Nav.Link as={Link} to="/carte">Carte des hébergements</Nav.Link>
                         <Nav.Link as={Link} to="/alertes">Historique des alertes</Nav.Link>
-                        <Nav.Link as={Link} to="/login">Connexion</Nav.Link>
+                        {/* Si on est connecté on affiche "Mon compte", sinon "Connexion" */}
+                        {user
+                            ? <Nav.Link as={Link} to="/mon-compte">Mon compte</Nav.Link>
+                            : <Nav.Link as={Link} to="/login">Connexion</Nav.Link>}
                     </Nav>
                 </Navbar.Collapse>
             </Container>
