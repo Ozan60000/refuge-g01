@@ -4,4 +4,10 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  server: {
+    // Les appels à /api sont envoyés au serveur PHP (port 8000)
+    proxy: {
+      '/api': 'http://localhost:8000',
+    },
+  },
 })

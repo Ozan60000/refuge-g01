@@ -19,3 +19,18 @@ Puis ouvrir l'adresse affichée (http://localhost:5173).
 - Front-end : React + TypeScript, Bootstrap, Leaflet (carte)
 - Back-end : PHP 8 (API qui renvoie du JSON)
 - Base de données : MySQL
+
+## Lancer l'API PHP (avec XAMPP)
+
+1. Ouvrir XAMPP et démarrer **MySQL** (pas besoin d'Apache).
+2. Dans phpMyAdmin (http://localhost/phpmyadmin), onglet **Importer** : choisir `sql/refuge_base_et_donnees.sql`.
+3. Copier `api/config.exemple.php` en `api/config.php` (mettre son mot de passe si besoin).
+4. Dans un terminal, à la racine du projet :
+
+```
+C:\xampp\php\php.exe -S localhost:8000
+```
+
+5. Tester : http://localhost:8000/api/test.php doit afficher le nombre de centres.
+
+Avec `npm run dev` lancé en même temps, le site peut appeler l'API avec `/api/...`.
