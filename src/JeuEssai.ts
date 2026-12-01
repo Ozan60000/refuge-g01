@@ -240,3 +240,8 @@ export const mockAlertes: Alerte[] = [
         date_expiration: new Date(Date.now() + 6 * 3600 * 1000),
     },
 ];
+
+// 8. Communes suivies par les utilisateurs (pour recevoir les alertes)
+export const mockCommunesSuivies: { utilisateurId: number, communeId: number }[] = [
+    {utilisateurId: 3, communeId: 1}, // Lucas suit Amiens
+];
