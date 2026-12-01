@@ -9,6 +9,8 @@ import Centre from "./pages/Centre.tsx"
 import Inscription from "./pages/Inscription.tsx";
 import Incident from "./pages/Incident.tsx";
 import MonCompte from "./pages/MonCompte.tsx";
+import MentionsLegales from "./pages/MentionsLegales.tsx";
+import Confidentialite from "./pages/Confidentialite.tsx";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./css/refuge.css";
 import "./css/App.css";
@@ -31,6 +33,8 @@ export default function App() {
                     <Route path={"/centre/:id"} element={<Centre/>}/>
                     <Route path={"/incident/:id"} element={<Incident/>}/>
                     <Route path={"/mon-compte"} element={<MonCompte/>}/>
+                    <Route path={"/mentions-legales"} element={<MentionsLegales/>}/>
+                    <Route path={"/confidentialite"} element={<Confidentialite/>}/>
                 </Route>
             </Routes>
         </UserContext>
