@@ -1,4 +1,4 @@
-import type { Commune, Role, Utilisateur, Centre, Zone, Incident, Alerte } from "./utils";
+import type { Commune, Role, Utilisateur, Centre, Zone, Incident, Alerte, Besoin } from "./utils";
 
 // 1. Rôles
 export const mockRoles: Role[] = [
@@ -244,4 +244,19 @@ export const mockAlertes: Alerte[] = [
 // 8. Communes suivies par les utilisateurs (pour recevoir les alertes)
 export const mockCommunesSuivies: { utilisateurId: number, communeId: number }[] = [
     {utilisateurId: 3, communeId: 1}, // Lucas suit Amiens
+];
+
+
+// 9. Besoins (les mêmes que dans la table needs de la base)
+export const mockBesoins: Besoin[] = [
+    {id: 1, libelle: "Accès PMR"},
+    {id: 2, libelle: "Accueil des animaux"},
+    {id: 3, libelle: "Accueil des enfants"},
+    {id: 4, libelle: "Sanitaires"},
+    {id: 5, libelle: "Restauration"},
+];
+
+// 10. Besoins déclarés par les utilisateurs
+export const mockBesoinsUtilisateurs: { utilisateurId: number, besoinId: number }[] = [
+    {utilisateurId: 3, besoinId: 3}, // Lucas vient avec des enfants
 ];

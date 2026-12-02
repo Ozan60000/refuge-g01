@@ -3,6 +3,7 @@ import {Link, useNavigate} from "react-router";
 import {UserContext} from "../utils.ts";
 import Bouton, {varianteBouton} from "../components/Bouton.tsx";
 import CommunesSuivies from "../components/CommunesSuivies.tsx";
+import MesBesoins from "../components/MesBesoins.tsx";
 
 export default function MonCompte() {
     const context = useContext(UserContext);
@@ -37,6 +38,7 @@ export default function MonCompte() {
                     <p className="mb-0"><b>Rôle :</b> {user.Role.libelle}</p>
                 </div>
                 <CommunesSuivies user={user}/>
+                <MesBesoins user={user}/>
                 <div className="mt-3 text-center">
                     <Bouton variante={varianteBouton.danger} text="Se déconnecter" onClick={deconnecter}/>
                 </div>
