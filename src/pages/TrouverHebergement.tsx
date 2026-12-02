@@ -1,9 +1,9 @@
-import {mockCentres} from "../JeuEssai.ts";
 import {Link} from "react-router";
 import type {Centre, StatutCentre} from "../utils.ts";
 import {useEffect, useState} from "react";
 import SelectionFiltre from "../components/SelectionFiltre.tsx";
 import {Col, Row} from "react-bootstrap";
+import {chargerCentres} from "../api.ts";
 
 export type Filtres = {
     etat: StatutCentre | null;
@@ -13,32 +13,40 @@ export type Filtres = {
 }
 
 export default function TrouverHebergement() {
-    const [listeCentres, setListeCentres] = useState<Centre[]>(mockCentres);
+    const [tousLesCentres, setTousLesCentres] = useState<Centre[]>([]);
+    const [depuisApi, setDepuisApi] = useState<boolean>(false);
+    const [chargement, setChargement] = useState<boolean>(true);
     const [filtre, setFiltre] = useState<Filtres>({etat: null, pmr: null, animaux: null, sanitaires: null})
 
+    // On charge les centres une seule fois, à l'ouverture de la page
     useEffect(() => {
-        const {pmr, animaux, sanitaires, etat} = filtre;
-        let nouvList: Centre[] = etat == null ? mockCentres : mockCentres.filter(c => c.etat == etat)
+        chargerCentres().then(resultat => {
+            setTousLesCentres(resultat.centres);
+            setDepuisApi(resultat.depuisApi);
+            setChargement(false);
+        });
+    }, []);
 
-        if (pmr) {
-            nouvList = nouvList.filter(c => c.acces_pmr == pmr)
-        }
-
-        if (animaux) {
-            nouvList = nouvList.filter(c => c.accueil_animaux == animaux)
-        }
-
-        if (sanitaires) {
-            nouvList = nouvList.filter(c => c.sanitaire == sanitaires)
-        }
-
-        setListeCentres(nouvList);
-    }, [filtre]);
+    // La liste filtrée est calculée à chaque affichage (plus besoin d'un useEffect)
+    const {pmr, animaux, sanitaires, etat} = filtre;
+    let listeCentres: Centre[] = etat == null ? tousLesCentres : tousLesCentres.filter(c => c.etat == etat)
+    if (pmr) {
+        listeCentres = listeCentres.filter(c => c.acces_pmr == pmr)
+    }
+    if (animaux) {
+        listeCentres = listeCentres.filter(c => c.accueil_animaux == animaux)
+    }
+    if (sanitaires) {
+        listeCentres = listeCentres.filter(c => c.sanitaire == sanitaires)
+    }
 
     return (
         <>
             <h1 className={"text-center"}>Trouver un hébergement</h1>
-            <hr className="container border-2 rounded" />
+            <p className="text-center small">
+                {chargement ? "Chargement..." : depuisApi ? "Données de la base" : "Données du jeu d'essai (API non lancée)"}
+            </p>
+            <hr className="container border-2 rounded"/>
             <Row>
                 <Col xs={6}>
                     <SelectionFiltre filtre={filtre} setFiltre={setFiltre}/>
@@ -49,7 +57,7 @@ export default function TrouverHebergement() {
                             {listeCentres.map(c =>
                                 <Link className={"text-decoration-none text-dark text-center"} key={c.id}
                                       to={"/centre/" + c.id}>
-                                    <li>{c.nom}</li>
+                                    <li>{c.nom} - {c.commune.nom} ({c.places_dispo} places)</li>
                                 </Link>
                             )}
                         </ul>
