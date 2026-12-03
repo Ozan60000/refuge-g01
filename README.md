@@ -32,5 +32,6 @@ C:\xampp\php\php.exe -S localhost:8000
 ```
 
 5. Tester : http://localhost:8000/api/test.php doit afficher le nombre de centres.
+6. Pour tester la connexion, importer aussi `sql/comptes_test.sql`. Comptes : `c.dupont@amiens.example` (agent), `hugo.leroy@mail.example` (inscrit), `admin@refuge.example` (admin), mot de passe `Refuge2026!`.
 
 Avec `npm run dev` lancé en même temps, le site peut appeler l'API avec `/api/...`.
