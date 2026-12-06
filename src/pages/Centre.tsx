@@ -1,8 +1,9 @@
 import {Link, useParams} from "react-router";
-import {mockCentres} from "../JeuEssai.ts";
 import {Card} from "react-bootstrap";
 import Bouton, {varianteBouton} from "../components/Bouton.tsx";
-import {images, type StatutCentre} from "../utils.ts";
+import {images, type StatutCentre, type Centre as tCentre} from "../utils.ts";
+import {useEffect, useState} from "react";
+import {chargerCentre} from "../api.ts";
 
 // Donne le temps depuis la dernière mise à jour, par exemple "il y a 15 min"
 function depuisQuand(date: Date): string {
@@ -32,10 +33,19 @@ function Ligne({icone, texte}: { icone: string, texte: string }) {
 
 export default function Centre() {
     const id: number = Number(useParams().id)
-    // On cherche directement le centre, pas besoin de useEffect
-    const centre = mockCentres.find(c => c.id === id)
+    const [centre, setCentre] = useState<tCentre | undefined>(undefined);
+    const [chargement, setChargement] = useState<boolean>(true);
 
-    if (!centre) return <p>Erreur : centre pas trouvé ou non-existant</p>
+    // On charge le centre depuis l'API quand l'id change
+    useEffect(() => {
+        chargerCentre(id).then(resultat => {
+            setCentre(resultat);
+            setChargement(false);
+        });
+    }, [id]);
+
+    if (chargement) return <p className="text-center mt-5">Chargement...</p>
+    if (!centre) return <p className="text-center mt-5">Erreur : centre pas trouvé ou non-existant</p>
 
     return (
         <>

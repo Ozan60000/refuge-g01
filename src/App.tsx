@@ -13,6 +13,7 @@ import MentionsLegales from "./pages/MentionsLegales.tsx";
 import Confidentialite from "./pages/Confidentialite.tsx";
 import AccueilAgent from "./pages/agent/AccueilAgent.tsx";
 import ModifierCentre from "./pages/agent/ModifierCentre.tsx";
+import PageIntrouvable from "./pages/PageIntrouvable.tsx";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./css/refuge.css";
 import "./css/App.css";
@@ -39,6 +40,7 @@ export default function App() {
                     <Route path={"/confidentialite"} element={<Confidentialite/>}/>
                     <Route path={"/agent"} element={<AccueilAgent/>}/>
                     <Route path={"/agent/centre/:id"} element={<ModifierCentre/>}/>
+                    <Route path={"*"} element={<PageIntrouvable/>}/>
                 </Route>
             </Routes>
         </UserContext>

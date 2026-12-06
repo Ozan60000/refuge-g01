@@ -77,3 +77,17 @@ export async function chargerCentres(): Promise<{ centres: Centre[], depuisApi: 
         return {centres: mockCentres, depuisApi: false};
     }
 }
+
+// Charge un seul centre. Renvoie undefined si le centre n'existe pas.
+// Si l'API ne répond pas, on cherche dans le jeu d'essai.
+export async function chargerCentre(id: number): Promise<Centre | undefined> {
+    try {
+        const reponse = await fetch("/api/centres.php?id=" + id);
+        if (reponse.status == 404) return undefined;
+        if (!reponse.ok) throw new Error("Erreur " + reponse.status);
+        const donnees: CentreApi = await reponse.json();
+        return convertirCentre(donnees);
+    } catch {
+        return mockCentres.find(c => c.id === id);
+    }
+}
