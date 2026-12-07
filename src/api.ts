@@ -1,5 +1,5 @@
-import type {Centre, StatutCentre} from "./utils.ts";
-import {mockCentres} from "./JeuEssai.ts";
+import type {Centre, StatutCentre, Utilisateur} from "./utils.ts";
+import {mockCentres, mockUtilisateurs} from "./JeuEssai.ts";
 
 // Ce que renvoie api/centres.php pour un centre
 type CentreApi = {
@@ -89,5 +89,65 @@ export async function chargerCentre(id: number): Promise<Centre | undefined> {
         return convertirCentre(donnees);
     } catch {
         return mockCentres.find(c => c.id === id);
+    }
+}
+
+// Ce que renvoie api/login.php
+type UtilisateurApi = {
+    id: number;
+    nom: string | null;
+    prenom: string | null;
+    pseudo: string | null;
+    email: string;
+    tel: string | null;
+    role: { id: number, libelle: string, permissions: number };
+}
+
+// Connexion avec l'API.
+// Renvoie l'utilisateur, ou un message d'erreur si le mail ou le mot de passe est faux.
+// Si l'API ne répond pas, on vérifie dans le jeu d'essai.
+export async function seConnecter(email: string, mdp: string): Promise<{ user: Utilisateur | null, erreur: string }> {
+    let reponse: Response;
+    let donnees;
+    try {
+        reponse = await fetch("/api/login.php", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({email: email, mdp: mdp}),
+        });
+        // Erreur 500 ou plus : l'API (ou la base) ne marche pas
+        if (reponse.status >= 500) throw new Error("Erreur " + reponse.status);
+        donnees = await reponse.json();
+    } catch {
+        const trouve = mockUtilisateurs.find(u => u.email == email && u.mdp == mdp);
+        return trouve ? {user: trouve, erreur: ""} : {user: null, erreur: "Mail ou mot de passe incorrect"};
+    }
+
+    if (!reponse.ok) {
+        return {user: null, erreur: donnees.erreur};
+    }
+
+    const u: UtilisateurApi = donnees;
+    return {
+        user: {
+            id: u.id,
+            nom: u.nom ?? "",
+            prenom: u.prenom ?? "",
+            pseudo: u.pseudo ?? "",
+            email: u.email,
+            tel: u.tel ?? "",
+            mdp: "", // on ne garde jamais le mot de passe dans le site
+            Role: u.role,
+        },
+        erreur: "",
+    };
+}
+
+// Déconnexion : on prévient l'API pour qu'elle ferme la session
+export async function seDeconnecter() {
+    try {
+        await fetch("/api/logout.php");
+    } catch {
+        // API pas lancée : rien à faire
     }
 }

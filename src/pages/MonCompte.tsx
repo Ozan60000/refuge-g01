@@ -4,6 +4,7 @@ import {UserContext} from "../utils.ts";
 import Bouton, {varianteBouton} from "../components/Bouton.tsx";
 import CommunesSuivies from "../components/CommunesSuivies.tsx";
 import MesBesoins from "../components/MesBesoins.tsx";
+import {seDeconnecter} from "../api.ts";
 
 export default function MonCompte() {
     const context = useContext(UserContext);
@@ -21,6 +22,7 @@ export default function MonCompte() {
     }
 
     const deconnecter = () => {
+        seDeconnecter();
         context?.setUser(null);
         navigate("/");
     }

@@ -26,6 +26,9 @@ export default function NavBar() {
                         <Nav.Link as={Link} to="/trouver-centre">Trouver un hébergement</Nav.Link>
                         <Nav.Link as={Link} to="/carte">Carte des hébergements</Nav.Link>
                         <Nav.Link as={Link} to="/alertes">Historique des alertes</Nav.Link>
+                        {/* Lien visible seulement pour les agents et les admins */}
+                        {user && user.Role.permissions >= 2 &&
+                            <Nav.Link as={Link} to="/agent">Espace agent</Nav.Link>}
                         {/* Si on est connecté on affiche "Mon compte", sinon "Connexion" */}
                         {user
                             ? <Nav.Link as={Link} to="/mon-compte">Mon compte</Nav.Link>
