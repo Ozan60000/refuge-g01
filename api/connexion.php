@@ -22,3 +22,7 @@ try {
     echo json_encode(["erreur" => "Connexion à la base impossible"]);
     exit;
 }
+
+// Heure de Paris pour PHP et pour la base, même si le serveur est réglé autrement
+date_default_timezone_set("Europe/Paris");
+$pdo->exec("SET time_zone = '" . date("P") . "'");
